@@ -72,6 +72,10 @@ class ApiKeyService:
         """Return the ID of the workspace that owns a key, or None when no key has that ID."""
         return await self._keys.get_workspace_id_for_key(key_id)
 
+    async def owner_holds_any_key(self, user_id: uuid.UUID) -> bool:
+        """Whether any key, in any state, is billed to this person, read inside the caller's transaction."""
+        return await self._keys.owner_holds_any(str(user_id))
+
     async def issue_app_key(
         self,
         *,
