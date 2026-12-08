@@ -878,6 +878,17 @@ class RecordingBilling:
     ) -> bool:
         raise AssertionError("the completion path reads funds through its gate")
 
+    async def require_funds_for_invocation(
+        self,
+        *,
+        organization_id: uuid.UUID,
+        billed: BilledModel,
+        invocation: Any,
+        actor_user_id: uuid.UUID | None,
+        api_key_id: str | None = None,
+    ) -> None:
+        raise AssertionError("admission does not judge the invocation")
+
     async def concurrency_limit(
         self, *, organization_id: uuid.UUID, billed: BilledModel, actor_user_id: uuid.UUID | None
     ) -> int | None:
@@ -894,11 +905,13 @@ class RecordingBilling:
         *,
         organization_id: uuid.UUID,
         amount: Decimal,
-        billed: BilledModel,
+        billed: BilledModel | None,
         actor_user_id: uuid.UUID | None,
         api_key_id: str | None,
         lasts: timedelta,
         hold_id: str,
+        invocation: Any = None,
+        tools: frozenset[str] = frozenset(),
     ) -> Decimal:
         raise AssertionError("the completion path places no holds")
 
@@ -913,6 +926,9 @@ class RecordingBilling:
         actor_user_id: uuid.UUID | None = None,
         api_key_id: str | None = None,
         idempotency_key: str | None = None,
+        invocation: Any = None,
+        hold_ids: tuple[str, ...] = (),
+        model_uses: tuple[Any, ...] = (),
     ) -> None:
         self.calls.append(("charge", organization_id, amount, description, actor_user_id, api_key_id))
         self.billed.append(billed)
