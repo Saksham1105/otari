@@ -249,7 +249,7 @@ owner can do.
 | `telemetry:write` | Send OpenTelemetry traces, logs and metrics |
 | `agents:write` | Coding-agent hooks and subagent model recommendations |
 | `usage:read` | Read its own budget, usage and request records |
-| `usage:write` | Report usage it observed elsewhere |
+| `usage:write` | Report usage it observed elsewhere, and lower its own spending limit |
 | `end-users:read` | List its end users and their budgets (service keys only) |
 | `end-users:write` | Create, move and block its end users (service keys only) |
 | `end-users:delete` | Delete its end users and erase their records (service keys only) |
